@@ -40,3 +40,22 @@ export const updateRestaurantPassword = async (id, password) => {
     const response = await api.patch(`/restaurant/${id}/password`, { password }, { role });
     return response;
 };
+
+export const getRestaurantOrders = async (restaurantId, params = {}) => {
+    const query = new URLSearchParams();
+    if (params.page) query.append('page', params.page);
+    if (params.limit) query.append('limit', params.limit);
+    if (params.status) query.append('status', params.status);
+    if (params.startDate) query.append('startDate', params.startDate);
+    if (params.endDate) query.append('endDate', params.endDate);
+    if (params.sortOrder) query.append('sortOrder', params.sortOrder);
+    if (params.search) query.append('search', params.search);
+    // Use /admin/... prefix so axios interceptor uses the admin token
+    const response = await api.get(`/admin/restaurant-orders/${restaurantId}?${query.toString()}`);
+    return response;
+};
+
+export const getRestaurantStaff = async (restaurantId) => {
+    const response = await api.get(`/admin/restaurant-staff/${restaurantId}`);
+    return response;
+};
